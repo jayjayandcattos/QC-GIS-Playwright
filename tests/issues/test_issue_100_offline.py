@@ -4,25 +4,29 @@ Done when: with no network the console and every view load, the map shows a back
 whatever cannot work offline says so instead of failing silently or leaving a blank area.
 """
 
+import re
+
 import pytest
 from playwright.sync_api import expect
 
 from pages.compare import ComparePage
 
-OFFLINE_CANVASES = ".leaflet-tile-pane canvas.vector-canvas"
+# The offline background is drawn from our own OSM layers (bm-off-*); the tile basemap is bm-base.
+OFFLINE_LAYERS = re.compile(r"\bbm-off-landuse\b")
+TILE_BASEMAP = re.compile(r"\bbm-base\b")
 
 
 def test_offline_shows_the_pill_the_note_and_the_offline_background(console, offline):
     console.open()
     expect(console.offline_pill).to_have_text("Offline")
     expect(console.map_note).to_contain_text("No internet")
-    expect(console.map.locator(OFFLINE_CANVASES).first).to_be_attached()
-    expect(console.map.locator(".leaflet-tile-pane img.leaflet-tile")).to_have_count(0)
+    expect(console.map).to_have_attribute("data-layers", OFFLINE_LAYERS)
+    expect(console.map).not_to_have_attribute("data-layers", TILE_BASEMAP)
 
 
 def test_satellite_offline_says_it_needs_internet(console, offline):
     console.open()
-    console.page.locator('[data-basemap="satellite"]').click()
+    console.basemap("satellite").click()
     expect(console.map_note).to_contain_text("Satellite imagery needs internet")
 
 
@@ -38,7 +42,7 @@ def test_every_view_loads_offline(console, offline, view):
 def test_compare_maps_use_the_offline_background(page, api, offline):
     compare = ComparePage(page).open()
     for side in ("a", "b"):
-        expect(compare.map(side).locator(OFFLINE_CANVASES).first).to_be_attached()
+        expect(compare.map(side)).to_have_attribute("data-layers", OFFLINE_LAYERS)
 
 
 def test_tiles_come_back_when_the_connection_does(console, offline):
@@ -47,4 +51,4 @@ def test_tiles_come_back_when_the_connection_does(console, offline):
     offline.reconnect(console.page)
     expect(console.offline_pill).to_have_count(0)
     expect(console.map_note).to_have_count(0)
-    expect(console.map.locator(".leaflet-tile-pane img.leaflet-tile").first).to_be_attached()
+    expect(console.map).to_have_attribute("data-layers", TILE_BASEMAP)

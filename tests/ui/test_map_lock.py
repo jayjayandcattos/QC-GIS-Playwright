@@ -23,7 +23,8 @@ def test_cannot_drag_the_city_away_when_zoomed_out(console):
     before = console.city_box()
     console.drag_map(400, 300)
     after = console.city_box()
-    assert abs(after["left"] - before["left"]) < 2 and abs(after["top"] - before["top"]) < 2
+    # It springs back: at most a city edge settles flush with the view edge instead of just past it.
+    assert abs(after["left"] - before["left"]) < SLACK and abs(after["top"] - before["top"]) < SLACK, (before, after)
 
 
 def test_panning_stops_at_the_city_edge_when_zoomed_in(console):

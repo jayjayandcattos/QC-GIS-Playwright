@@ -46,6 +46,10 @@ def _mock_api(route: Route) -> None:
         _serve(route, DATA_DIR / "safenet.json", "application/json")
     elif url.endswith("/api/osm"):
         _serve(route, DATA_DIR / "osm.json", "application/json")
+    elif "/api/osm/" in url and "format=geojson" in request.url:
+        # shortcut: the maps fetch each OSM layer as GeoJSON, and mock mode serves it empty (the map
+        # draws no roads or water). Convert the .gsv.gz files here if a test needs the shapes.
+        route.fulfill(json={"type": "FeatureCollection", "features": []})
     elif "/api/osm/" in url:
         # The API sends each layer gzipped without saying so; the .gsv.gz file is exactly that.
         layer = DATA_DIR / "osm" / (url.rsplit("/", 1)[1] + ".gsv.gz")

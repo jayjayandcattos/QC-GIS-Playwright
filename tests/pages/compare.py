@@ -12,7 +12,7 @@ class ComparePage:
     def open(self) -> "ComparePage":
         self.page.goto("/?tab=compare")
         for side in ("A", "B"):
-            expect(self.page.locator(f"#cmp{side} canvas.leaflet-tile").first).to_be_attached(timeout=60_000)
+            expect(self.page.locator(f"#cmp{side}[data-ready]")).to_be_attached(timeout=60_000)
         return self
 
     def map(self, side: str):

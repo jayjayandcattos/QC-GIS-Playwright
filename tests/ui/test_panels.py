@@ -35,4 +35,4 @@ def test_section_icon_opens_the_panel_at_that_section(console):
     console.toggle_left()
     console.page.get_by_role("button", name="Show basemap").click()
     expect(console.left_panel).to_have_attribute("data-collapsed", "false")
-    expect(console.left_panel.get_by_role("heading", name="Basemap")).to_be_in_viewport()
+    expect(console.section("Basemap")).to_be_in_viewport()
