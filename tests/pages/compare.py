@@ -10,7 +10,7 @@ class ComparePage:
         self.page = page
 
     def open(self) -> "ComparePage":
-        self.page.goto("/?tab=compare")
+        self.page.goto("/console?tab=compare")
         for side in ("A", "B"):
             expect(self.page.locator(f"#cmp{side}[data-ready]")).to_be_attached(timeout=60_000)
         return self

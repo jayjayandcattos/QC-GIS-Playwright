@@ -6,6 +6,7 @@ dependencies = []
 
 [dependency-groups]
 dev = [
+    "openpyxl>=3.1.5",
     "playwright>=1.65.2",
     "pytest-playwright>=0.10.0",
 ]
@@ -15,3 +16,11 @@ testpaths = ["tests"]
 pythonpath = ["tests"]
 # The console must be running; override with --base-url for another copy.
 addopts = "--base-url http://127.0.0.1:3000 --browser chromium"
+# Each test's kind comes from its folder (tests/summary.py); run one kind with -m, e.g. -m smoke.
+markers = [
+    "smoke: the console and every page come up at all (tests/smoke)",
+    "security: vulnerabilities: sign-in, access control, leaks, injection (tests/security)",
+    "feature: one console feature behaves as designed (tests/features, tests/ui)",
+    "regression: a fixed GitHub issue stays fixed (tests/issues)",
+    "planned: a test written down for later, skipped until it is built (tests/future)",
+]

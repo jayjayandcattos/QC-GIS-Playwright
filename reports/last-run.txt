@@ -1,0 +1,307 @@
+........................................................................ [ 24%]
+...................................................sssss................ [ 48%]
+.....................................................................sss [ 73%]
+ssssssssssssssssssssss...................................xxxxx.......... [ 97%]
+......                                                                   [100%]
+=============================== What was tested ===============================
+Kind        Feature                     What it checked                                                   Result  Time
+------------------------------------------------------------------------------------------------------------------------
+Smoke       Pages load                  The homepage opens with no account and shows its title and a wa…  PASS      0.5s
+                                        Each page an admin can reach opens without a server error or a …  PASS      0.3s
+                                        Each page an admin can reach opens without a server error or a …  PASS      0.3s
+                                        Each page an admin can reach opens without a server error or a …  PASS      0.3s
+                                        Each page an admin can reach opens without a server error or a …  PASS      0.5s
+                                        The console opens and the map draws its data layer.               PASS      3.7s
+                                        Each view in the dock shows its section and no "Could not load"…  PASS      2.1s
+                                        Each view in the dock shows its section and no "Could not load"…  PASS      2.5s
+                                        Each view in the dock shows its section and no "Could not load"…  PASS      2.0s
+                                        Each view in the dock shows its section and no "Could not load"…  PASS      2.4s
+                                        Each view in the dock shows its section and no "Could not load"…  PASS      2.0s
+                                        Each view in the dock shows its section and no "Could not load"…  PASS      2.0s
+                                        The live API (database) answers the reads the console makes. (/…  PASS      0.1s
+                                        The live API (database) answers the reads the console makes. (/…  PASS      0.0s
+                                        The live API (database) answers the reads the console makes. (/…  PASS      0.0s
+                                        The live API (database) answers the reads the console makes. (/…  PASS      0.0s
+                                        /api/auth/session names the signed-in user and their role.        PASS      0.0s
+Security    Access control              Signed out, every data read answers 401 and no data. (/api/safe…  PASS      0.0s
+                                        Signed out, every data read answers 401 and no data. (/api/osm)   PASS      0.0s
+                                        Signed out, every data read answers 401 and no data. (/api/osm/…  PASS      0.0s
+                                        Signed out, every data read answers 401 and no data. (/api/bara…  PASS      0.0s
+                                        Signed out, every data read answers 401 and no data. (/api/hist…  PASS      0.0s
+                                        Signed out, every data read answers 401 and no data. (/api/faci…  PASS      0.0s
+                                        Signed out, every data read answers 401 and no data. (/api/uplo…  PASS      0.0s
+                                        Signed out, every data read answers 401 and no data. (/api/audi…  PASS      0.0s
+                                        Signed out, every data read answers 401 and no data. (/api/admi…  PASS      0.0s
+                                        Signed out, every data read answers 401 and no data. (/api/admi…  PASS      0.0s
+                                        Signed out, every data read answers 401 and no data. (/api/admi…  PASS      0.0s
+                                        Signed out, every data read answers 401 and no data. (/api/faci…  PASS      0.0s
+                                        Signed out, every change (add, edit, delete, restore, accounts)…  PASS      0.0s
+                                        Signed out, every change (add, edit, delete, restore, accounts)…  PASS      0.1s
+                                        Signed out, every change (add, edit, delete, restore, accounts)…  PASS      0.0s
+                                        Signed out, every change (add, edit, delete, restore, accounts)…  PASS      0.0s
+                                        Signed out, every change (add, edit, delete, restore, accounts)…  PASS      0.0s
+                                        Signed out, every change (add, edit, delete, restore, accounts)…  PASS      0.0s
+                                        Signed out, every change (add, edit, delete, restore, accounts)…  PASS      0.0s
+                                        Signed out, every change (add, edit, delete, restore, accounts)…  PASS      0.0s
+                                        Signed out, every change (add, edit, delete, restore, accounts)…  PASS      0.1s
+                                        Signed out, every change (add, edit, delete, restore, accounts)…  PASS      0.0s
+                                        Signed out, every change (add, edit, delete, restore, accounts)…  PASS      0.1s
+                                        Signed out, every change (add, edit, delete, restore, accounts)…  PASS      0.1s
+                                        The data files behind the API are not downloadable directly (pr…  PASS      0.0s
+                                        The data files behind the API are not downloadable directly (pr…  PASS      0.0s
+                                        The data files behind the API are not downloadable directly (pr…  PASS      0.0s
+                                        The data files behind the API are not downloadable directly (pr…  PASS      0.0s
+                                        A signed-out visit is redirected to the sign-in screen, remembe…  PASS      0.1s
+                                        A signed-out visit is redirected to the sign-in screen, remembe…  PASS      0.1s
+                                        A signed-out visit is redirected to the sign-in screen, remembe…  PASS      0.1s
+                                        A signed-out visit is redirected to the sign-in screen, remembe…  PASS      0.1s
+                                        A signed-out visit is redirected to the sign-in screen, remembe…  PASS      0.1s
+                                        Session endpoint names nobody when signed out                     PASS      0.0s
+                                        Signed-in data is marked private, so a proxy cannot hand it to …  PASS      0.1s
+Security    Headers                     Pages cannot be framed by other sites (/)                         KNOWN     0.3s
+                                        Pages cannot be framed by other sites (/console)                  KNOWN     0.0s
+                                        Browsers do not guess content types (/)                           KNOWN     0.2s
+                                        Browsers do not guess content types (/console)                    KNOWN     0.0s
+                                        Server does not announce its framework                            KNOWN     0.2s
+                                        A 401 body is a short message, not a stack trace or SQL.          PASS      0.0s
+Security    Injection                   Barangay search shows markup as text (<img src=x onerror=window…  PASS      2.3s
+                                        Barangay search shows markup as text ("><svg onload=window.__xs…  PASS      2.4s
+                                        Barangay search shows markup as text (javascript:window.__xss=1)  PASS      2.3s
+                                        Barangay search shows markup as text ('; window.__xss=1; ')       PASS      2.3s
+                                        Barangays table search shows markup as text (<img src=x onerror…  PASS      1.1s
+                                        Barangays table search shows markup as text ("><svg onload=wind…  PASS      1.1s
+                                        Barangays table search shows markup as text (javascript:window.…  PASS      1.1s
+                                        Barangays table search shows markup as text ('; window.__xss=1;…  PASS      1.0s
+                                        Odd values in the address fall back to defaults; nothing runs a…  PASS      1.6s
+                                        Odd values in the address fall back to defaults; nothing runs a…  PASS      1.4s
+                                        Odd values in the address fall back to defaults; nothing runs a…  PASS      1.4s
+                                        Odd values in the address fall back to defaults; nothing runs a…  PASS      1.5s
+                                        A username full of markup is shown back as text, never run (one…  PASS      1.0s
+Security    Sign in                     The sign-in screen only signs in: accounts come from the LGU ad…  PASS      0.6s
+                                        Password field is masked                                          PASS      0.6s
+                                        Page scripts cannot see the session                               PASS      1.4s
+                                        The error never says whether the username exists (two made-up u…  PASS      0.1s
+                                        Missing fields are refused as a bad request (400), not a crash,…  PASS      0.0s
+                                        ?next= is only followed to a path on this site, never to anothe…  PASS      0.1s
+                                        ?next= is only followed to a path on this site, never to anothe…  PASS      0.0s
+                                        ?next= is only followed to a path on this site, never to anothe…  PASS      0.0s
+                                        ?next= is only followed to a path on this site, never to anothe…  PASS      0.0s
+                                        ?next= is only followed to a path on this site, never to anothe…  PASS      0.0s
+                                        Scripts on the page cannot read the session, and other sites ca…  PASS      0.0s
+                                        After sign-out the old cookie is dead: replaying it gets 401, n…  PASS      0.2s
+                                        A forged session cookie is refused                                PASS      0.0s
+Feature     Admin area                  Each admin tab opens (Overview)                                   PASS      0.1s
+                                        Each admin tab opens (Accounts)                                   PASS      0.2s
+                                        Each admin tab opens (Places)                                     PASS      0.3s
+                                        Each admin tab opens (Activity log)                               PASS      0.1s
+                                        Each admin tab opens (Data)                                       PASS      0.1s
+                                        Overview counts accounts and sign ins                             PASS      0.1s
+                                        Accounts lists the signed in admin                                PASS      0.2s
+                                        Activity log shows sign ins                                       PASS      0.2s
+                                        The suite's account is an admin, so the admin API answers; stra…  PASS      0.1s
+Feature     Chart marks                 Scatter dot shows its values                                      PASS      2.5s
+                                        Scatter tip names the barangay                                    PASS      2.6s
+                                        Clicking a dot selects its barangay                               PASS      3.0s
+                                        Scatter tip goes away off the chart                               PASS      2.5s
+                                        Barangay bar shows its values and selects                         PASS      2.9s
+                                        Histogram bar shows its share                                     PASS      2.5s
+                                        Histogram bar highlights its places on the map                    PASS      4.3s
+                                        Clicking the bar again clears the map                             PASS      3.8s
+                                        Leaving the charts clears the highlight                           PASS      4.1s
+                                        Histogram tip compares with the city when scoped                  PASS      3.9s
+Feature     Draw tools                  The four draw tools are offered                                   PASS      1.8s
+                                        A tool arms and disarms (Draw box)                                PASS      2.6s
+                                        A tool arms and disarms (Draw polygon)                            PASS      2.4s
+                                        A tool arms and disarms (Parcel)                                  PASS      2.7s
+                                        A tool arms and disarms (Pick cell)                               PASS      2.7s
+                                        Only one tool is armed at a time                                  PASS      2.4s
+                                        Drawing a box scopes the statistics                               PASS      3.9s
+                                        Drawing a polygon scopes the statistics                           PASS      3.3s
+                                        A drawn area can be downloaded as csv                             PASS      3.9s
+                                        Picking a barangay disarms a tool                                 PASS      3.4s
+Feature     Layers and display          Each layer paints and is kept in the address (Vegetation (NDVI)…  PASS      4.1s
+                                        Each layer paints and is kept in the address (Surface temperatu…  PASS      4.3s
+                                        Each layer paints and is kept in the address (Heat residual, re…  PASS      4.2s
+                                        Each layer paints and is kept in the address (Vegetation class,…  PASS      4.6s
+                                        Each layer paints and is kept in the address (Building cover, b…  PASS      4.1s
+                                        Layer from the address opens selected                             PASS      1.4s
+                                        Overlay bar reads back its value (0)                              PASS      1.9s
+                                        Overlay bar reads back its value (25)                             PASS      1.8s
+                                        Overlay bar reads back its value (50)                             PASS      1.9s
+                                        Overlay bar reads back its value (100)                            PASS      1.8s
+                                        Display switches flip (Lock colour ramp scale across years)       PASS      2.7s
+                                        Display switches flip (Stack NDVI and LST)                        PASS      2.5s
+                                        Display switches flip (Barangay boundaries)                       PASS      2.5s
+                                        Display switches flip (Barangay labels)                           PASS      2.6s
+                                        Hiding boundaries removes their lines                             PASS      4.5s
+                                        Each tool opens its panel (Layers)                                PASS      1.7s
+                                        Each tool opens its panel (Live GIS)                              PASS      2.2s
+                                        Each tool opens its panel (Reference)                             PASS      2.2s
+                                        Each tool opens its panel (Composite)                             PASS      2.0s
+                                        Each basemap can be chosen (satellite)                            PASS      2.0s
+                                        Each basemap can be chosen (streets)                              PASS      2.5s
+                                        Each basemap can be chosen (dark)                                 PASS      2.4s
+                                        Each basemap can be chosen (light)                                PASS      2.5s
+                                        Timeline switches year (2017)                                     PASS      2.5s
+                                        Timeline switches year (2020)                                     PASS      2.4s
+                                        Timeline switches year (2024)                                     PASS      2.2s
+                                        Timeline change mode toggles                                      PASS      2.9s
+                                        Timeline ball follows the year                                    PASS      2.8s
+                                        Theme switch sets the page theme (Dark)                           PASS      2.2s
+                                        Theme switch sets the page theme (Light)                          PASS      1.9s
+                                        Theme choice survives a reload                                    PASS      2.2s
+                                        Analytics tabs switch and are remembered (overview)               PASS      2.4s
+                                        Analytics tabs switch and are remembered (charts)                 PASS      2.7s
+                                        Analytics tabs switch and are remembered (fit)                    PASS      2.5s
+                                        Selecting a barangay fills the island                             PASS      2.8s
+Feature     Map lock                    Cannot zoom out past the whole city                               PASS      4.8s
+                                        Cannot drag the city away when zoomed out                         PASS      5.8s
+                                        Panning stops at the city edge when zoomed in                     PASS     11.4s
+                                        Compare maps are locked too                                       PASS      6.9s
+Feature     Model fit and tips          Each tile carries a plain meaning (s-r, greenery and heat move …  PASS      1.9s
+                                        Each tile carries a plain meaning (s-r2, explains)                PASS      1.8s
+                                        Each tile carries a plain meaning (s-slope, cooler)               PASS      1.8s
+                                        Each tile carries a plain meaning (s-n, 40 m squares)             PASS      1.7s
+                                        Tile meaning shows on hover                                       PASS      3.1s
+                                        Tile meaning shows on keyboard focus                              PASS      3.0s
+                                        Fit tiles open the scatter chart (s-r)                            PASS      2.6s
+                                        Fit tiles open the scatter chart (s-r2)                           PASS      2.7s
+                                        Fit tiles open the scatter chart (s-slope)                        PASS      2.3s
+                                        Cells tile opens the temperature spread                           PASS      2.2s
+                                        Tiles follow the selection                                        PASS      3.8s
+                                        Chart titles explain the chart (Vegetation vs. temperature)       PASS      2.1s
+                                        Chart titles explain the chart (Temperature by barangay)          PASS      1.8s
+                                        Chart titles explain the chart (How temperatures are spread)      PASS      2.1s
+                                        Statistics rows and columns explain themselves (Mean)             PASS      1.5s
+                                        Statistics rows and columns explain themselves (Median)           PASS      1.5s
+                                        Statistics rows and columns explain themselves (Mode)             PASS      1.6s
+                                        Statistics rows and columns explain themselves (LST)              PASS      1.5s
+                                        Statistics rows and columns explain themselves (NDVI)             PASS      1.5s
+                                        Statistics rows and columns explain themselves (Building %)       PASS      1.5s
+                                        #66 too: the (i) beside each layer says what it means. (Vegetat…  PASS      1.9s
+                                        #66 too: the (i) beside each layer says what it means. (Surface…  PASS      2.3s
+                                        #66 too: the (i) beside each layer says what it means. (Heat re…  PASS      1.9s
+                                        #66 too: the (i) beside each layer says what it means. (Vegetat…  PASS      1.9s
+                                        #66 too: the (i) beside each layer says what it means. (Buildin…  PASS      1.8s
+Feature     Navigation                  Each view opens from the dock (Console)                           PASS      1.8s
+                                        Each view opens from the dock (Compare)                           PASS      2.2s
+                                        Each view opens from the dock (Planner)                           PASS      2.0s
+                                        Each view opens from the dock (Insights)                          PASS      2.3s
+                                        Each view opens from the dock (Barangays)                         PASS      2.0s
+                                        Each view opens from the dock (Method)                            PASS      1.9s
+                                        View is kept in the address                                       PASS      0.9s
+                                        The brand opens the homepage; an admin's account menu opens Adm…  PASS      4.7s
+                                        Homepage links open each view (Compare)                           PASS      1.1s
+                                        Homepage links open each view (Insights)                          PASS      1.3s
+                                        Homepage links open each view (Barangays)                         PASS      1.0s
+                                        Homepage links open each view (Method)                            PASS      0.9s
+                                        About page works with no internet                                 PASS      0.6s
+Feature     Panels                      Folding both panels leaves the map still                          PASS      2.5s
+                                        Panels never resize the map                                       PASS      2.5s
+                                        Folded panels survive a reload                                    PASS      2.4s
+                                        Tool tab opens the panel at that tool                             PASS      2.3s
+                                        Folded analytics icon opens that section                          PASS      2.6s
+Feature     Selection and hover         Picking a barangay shows it in the island and the address         PASS      2.8s
+                                        A shared link opens on the barangay                               PASS      1.5s
+                                        Hover details never cover the island                              PASS      6.6s
+                                        Hover details follow the cursor and hide off the map              PASS      1.8s
+Feature     Signed in notice            Notice names the person                                           PASS      1.5s
+                                        Notice survives the trip to the console                           PASS      0.8s
+                                        Notice goes away on its own                                       PASS      5.6s
+                                        Opening the console with a session already in place shows no no…  PASS      1.4s
+Feature     Views                       Barangays table lists all 142                                     PASS      0.7s
+                                        Barangays search narrows the table                                PASS      0.8s
+                                        Barangays search with no match says so                            PASS      0.8s
+                                        Clicking a row selects that barangay                              PASS      1.0s
+                                        Planner shows its figures                                         PASS      0.7s
+                                        Insights shows the relationship                                   PASS      1.1s
+                                        Compare has two maps with their own layers                        PASS      2.1s
+Regression  #60 parcel mode             Parcel tool zooms in close                                        PASS      3.2s
+                                        Parcel shows area and weighted values                             PASS      4.8s
+                                        Parcel hint tells how to trace                                    PASS      2.1s
+                                        Escape cancels a parcel                                           PASS      3.9s
+                                        Pick cell selects exactly one square                              PASS      4.1s
+                                        The picked square reads the same heat as the hover details over…  PASS      4.2s
+                                        Clear ends a parcel selection                                     PASS      4.9s
+                                        Close enough to trace one house: the satellite basemap goes to …  PASS      4.6s
+Regression  #82 barangays export        Export all csv has every barangay                                 PASS      0.8s
+                                        Export one selected barangay                                      PASS      0.9s
+                                        Export follows the search                                         PASS      0.9s
+                                        Export all pdf makes a pdf                                        PASS      1.0s
+Regression  #84 compare barangays       Two maps side by side                                             PASS      2.1s
+                                        Each side has its own overlay level                               PASS      2.4s
+                                        Compare exports a csv                                             PASS      2.1s
+                                        Each compare map has an export                                    PASS      2.0s
+Regression  #85 insights export         Insights exports an excel workbook                                PASS      1.4s
+                                        Insights offers a pdf                                             PASS      0.9s
+Regression  #93 no leaflet credit       No leaflet credit on the console                                  PASS      1.6s
+                                        Credits live behind a button                                      PASS      1.9s
+Regression  #95 remove worship layer    Reference toggles have no places of worship                       PASS      2.0s
+                                        No request for the worship file with every layer on               PASS      8.4s
+Regression  #98 panels fast             Right panel folds quickly                                         PASS      2.0s
+                                        Left panel folds quickly                                          PASS      2.0s
+                                        No main-thread task over 200 ms while both panels fold and open…  PASS      3.5s
+Regression  #100 offline                Offline shows the pill the note and the offline background        PASS      1.7s
+                                        Satellite offline says it needs internet                          PASS      2.0s
+                                        Every view loads offline (Compare)                                PASS      2.4s
+                                        Every view loads offline (Planner)                                PASS      2.0s
+                                        Every view loads offline (Insights)                               PASS      2.3s
+                                        Every view loads offline (Barangays)                              PASS      2.1s
+                                        Every view loads offline (Method)                                 PASS      2.0s
+                                        Compare maps use the offline background                           PASS      2.2s
+                                        Tiles come back when the connection does                          PASS      4.3s
+Regression  #104 opacity zero           Console overlay goes to zero and back                             PASS      3.9s
+                                        Stacked layers both disappear at zero                             PASS      5.0s
+                                        Hover and selection still work at zero                            PASS      1.9s
+                                        Compare bars go to zero and back                                  PASS      3.5s
+Regression  #115 draw on small screens  Draw tools are reachable on a phone                               PASS      1.6s
+                                        Polygon by taps on a phone                                        PASS      3.0s
+Regression  #116 manual editing         Edit form opens for a selected barangay and cancels               PASS      1.1s
+Regression  #117 light mode             Light mode panels are light                                       PASS      2.2s
+                                        Dark mode panels are dark                                         PASS      2.3s
+Regression  #119 selected outline       Selected barangay gets a cased outline                            PASS      4.1s
+                                        Clearing the selection keeps the study area                       PASS      3.6s
+Regression  #124 homepage               Homepage is the index                                             PASS      0.5s
+                                        Homepage links into the console                                   PASS      0.4s
+                                        Homepage map link asks strangers to sign in                       PASS      0.9s
+                                        Old about address does not break                                  PASS      0.4s
+Regression  #125 tooltip clipping       Hover details stay inside the window (0.05, 0.5)                  SKIP      5.0s
+                                        Hover details stay inside the window (0.95, 0.5)                  SKIP      4.8s
+                                        Hover details stay inside the window (0.5, 0.08)                  SKIP      5.0s
+                                        Hover details stay inside the window (0.5, 0.92)                  SKIP      4.8s
+                                        Hover details stay inside the window (0.95, 0.92)                 SKIP      4.9s
+                                        Hover details do not cover the pointer                            PASS      2.2s
+Regression  #126 export preview         Export opens a preview first (PNG image)                          PASS      5.1s
+                                        Export opens a preview first (PDF document)                       PASS      5.6s
+                                        Cancel saves nothing                                              PASS      6.4s
+                                        Save downloads the previewed file                                 PASS      5.9s
+Planned     Planned                     Planned (Security, A viewer account cannot open /admin or /uplo…  SKIP      0.0s
+                                        Planned (Security, An editor can edit places but not accounts, …  SKIP      0.0s
+                                        Planned (Security, The 6th wrong password in 15 minutes is refu…  SKIP      0.0s
+                                        Planned (Security, A new account must change its password befor…  SKIP      0.0s
+                                        Planned (Security, Sign out everywhere ends a second browser's …  SKIP      0.0s
+                                        Planned (Security, A session idle for 2 hours is refused, needs…  SKIP      0.0s
+                                        Planned (Security, Usernames longer than 64 characters are refu…  SKIP      0.0s
+                                        Planned (Security, Uploaded GeoJSON with script in a name is sh…  SKIP      0.0s
+                                        Planned (Security, An upload over the size limit is refused bef…  SKIP      0.0s
+                                        Planned (Feature, Upload a facilities file, preview it, commit …  SKIP      0.0s
+                                        Planned (Feature, Save a barangay edit, see it on the map, then…  SKIP      0.0s
+                                        Planned (Feature, Create, reset and disable an account from Adm…  SKIP      0.0s
+                                        Planned (Feature, Timelapse play steps through every year and s…  SKIP      0.0s
+                                        Planned (Feature, Compare: a different year on each side, needs…  SKIP      0.0s
+                                        Planned (Feature, Planner: a drawn area gives the cooling estim…  SKIP      0.0s
+                                        Planned (Feature, Live GIS weather and air quality show when on…  SKIP      0.0s
+                                        Planned (Regression, #114: road signs do not flicker or jump wh…  SKIP      0.0s
+                                        Planned (Regression, #118: a barangay name is not shown twice (…  SKIP      0.0s
+                                        Planned (Regression, #92: map overlays are crisp at every zoom …  SKIP      0.0s
+                                        Planned (Regression, #97: exported PDFs have the Quezon City le…  SKIP      0.0s
+                                        Planned (Performance, Switching a layer or a year paints within…  SKIP      0.0s
+                                        Planned (Performance, No frame longer than 50 ms while zooming …  SKIP      0.0s
+                                        Planned (Accessibility, Every page passes axe-core with no seri…  SKIP      0.0s
+                                        Planned (Accessibility, The whole console can be used with the …  SKIP      0.0s
+                                        Planned (Smoke, A production build (npm run build && npm start)…  SKIP      0.0s
+
+294 checks: 259 passed, 30 skipped, 5 known problems
+By kind: Smoke 17, Security 67, Feature 126, Regression 59, Planned 25
+Spreadsheet: C:\Users\Justin\Desktop\Programming Stuff\SCHOOL PROJECTS\! QC - GIS PLAYWRIGHT\reports\qc-gis-tests-20261207-231328.xlsx
+259 passed, 30 skipped, 5 xfailed in 541.42s (0:09:01)

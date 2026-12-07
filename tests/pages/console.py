@@ -1,4 +1,4 @@
-"""The console page (``/``): map, side panels, layers, selection and the bottom bar.
+"""The console page (``/console``): map, side panels, layers, selection and the bottom bar.
 
 Locators prefer the roles and labels the app already exposes; a few stable ids and classes stand
 in where there is no role (the map, the island, the hover details, the offline pill).
@@ -32,6 +32,10 @@ def wait_for_opacities(page: Page, root: str, expected: list[float]) -> None:
         assert page.locator(root).evaluate(RASTER_OPACITY) == expected
 
 
+# The views in the dock: the name a person reads, and the key in the address and section id.
+VIEWS = {"Console": "console", "Compare": "compare", "Planner": "planner", "Insights": "relationship", "Barangays": "barangays", "Method": "method"}
+
+
 class ConsolePage:
     def __init__(self, page: Page):
         self.page = page
@@ -47,7 +51,7 @@ class ConsolePage:
 
     # ---- navigation
     def open(self, query: str = "") -> "ConsolePage":
-        self.page.goto("/" + (f"?{query}" if query else ""))
+        self.page.goto("/console" + (f"?{query}" if query else ""))
         # Only the console tab mounts the map on load; other tabs mount on first visit.
         if "tab=" not in query or "tab=console" in query:
             self.wait_painted()
@@ -62,6 +66,10 @@ class ConsolePage:
     def go_to_view(self, name: str) -> None:
         self.tab(name).click()
         expect(self.tab(name)).to_have_attribute("aria-selected", "true")
+
+    def view(self, name: str) -> Locator:
+        """A view's section, by the name in the dock (Insights is ``#view-relationship``)."""
+        return self.page.locator(f"#view-{VIEWS[name]}")
 
     # ---- map
     def zoom_level(self) -> float:
@@ -121,11 +129,25 @@ class ConsolePage:
     def raster_opacities(self, root: str = "#map") -> list[float]:
         return self.page.locator(root).evaluate(RASTER_OPACITY)
 
+    def expect_no_visible_data(self, root: str = "#map") -> None:
+        """At 0% the data layers are hidden or fully transparent: nothing of them is drawn."""
+        self.page.wait_for_function(
+            f"(root) => ({RASTER_OPACITY})(document.querySelector(root)).every((o) => o === 0)", arg=root, timeout=5_000
+        )
+
     def expect_raster_opacities(self, expected: list[float], root: str = "#map") -> None:
         """Wait (up to 5 s) for the raster layers to reach these opacities: React applies a bar change on its next render."""
         wait_for_opacities(self.page, root, expected)
 
-    # ---- left panel
+    # ---- left panel: a strip of tool tabs (Layers, Live GIS, Reference, Composite) opens it at that tool
+    def tool(self, name: str) -> Locator:
+        return self.page.locator(".tooltab", has_text=name)
+
+    def open_tool(self, name: str) -> None:
+        if self.tool(name).get_attribute("aria-pressed") != "true":
+            self.tool(name).click()
+        expect(self.left_panel).to_have_attribute("data-collapsed", "false")
+
     def layer(self, name: str) -> Locator:
         return self.left_panel.locator(".layer", has_text=name)
 
@@ -151,13 +173,47 @@ class ConsolePage:
 
     # ---- side panels
     def toggle_left(self) -> None:
-        self.left_panel.locator(".railhead > .railtoggle").first.click()
+        """Clicking the open tool's tab folds the panel; clicking it again opens it."""
+        pressed = self.page.locator('.tooltab[aria-pressed="true"]')
+        (pressed if pressed.count() else self.tool("Layers")).click()
 
     def toggle_right(self) -> None:
         self.right_panel.locator(".railhead > .railtoggle").first.click()
 
+    # ---- right panel: Overview, Charts and Model fit tabs
+    def inspector(self, name: str) -> None:
+        self.right_panel.locator(f'.insptabs [data-tab="{name}"]').click()
+
+    def draw_tool(self, name: str) -> Locator:
+        return self.right_panel.locator(".drawtools button", has_text=name)
+
     # ---- selection
     def select_barangay(self, name: str) -> None:
+        # The barangay picker is on the Overview tab of the analytics panel.
+        if not self.page.locator(".picker-trigger").first.is_visible():
+            self.inspector("overview")
         self.page.locator(".picker-trigger").first.click()
         self.page.get_by_role("searchbox", name="Filter Barangay").fill(name)
         self.page.get_by_role("listbox", name="Barangay").get_by_role("option", name=name, exact=True).click()
+
+    # ---- added for the feature suite
+    def strip_point(self, fx: float = 0.5, fy: float = 0.5) -> tuple[float, float]:
+        """A point on the map strip between the two panels, as fractions of that strip."""
+        box = self.map.bounding_box()
+        left = self.left_panel.bounding_box() or {"x": box["x"], "width": 0}
+        right = self.right_panel.bounding_box() or {"x": box["x"] + box["width"]}
+        x0, x1 = left["x"] + left["width"], right["x"]
+        return x0 + (x1 - x0) * fx, box["y"] + box["height"] * fy
+
+    def open_fold(self, name: str) -> None:
+        """Open a section of the analytics panel (Selection, Statistics, a chart) if it is folded."""
+        head = self.right_panel.locator(".foldhead", has_text=name).first
+        if head.get_attribute("aria-expanded") != "true":
+            head.click()
+
+    def scope_label(self) -> Locator:
+        """What the statistics are about: "Study area", a barangay, "Drawn box", "Parcel", "Cell"."""
+        return self.page.locator("#rs-statistics .foldhead em").first
+
+    def map_zoom(self) -> float:
+        return float(self.map.get_attribute("data-zoom") or 0)
