@@ -2,6 +2,14 @@
 
 End-to-end tests for the GreenSpace–LST console written by Justin Rivera
 
+## Who this is for
+
+The console it tests is the capstone project for the Quezon City Community Planning and
+Development Department (CPDD), so the tests are written for CPDD personnel and their reviewers.
+The suite is public because a test harness holds nothing secret — but the console, its database
+and its data are not in this repo and are not covered by its licence. See
+[What is not in this repo](#what-is-not-in-this-repo).
+
 ## This uses pytest-playwright and it runs with `uv`.
 
 ## Run
@@ -51,6 +59,22 @@ The security tests make at most three, all for made-up usernames, and sign in pr
 each one, which clears the count: a run never locks the people on this machine out. The password
 is never printed: it is blanked from every failure reason the report writes.
 
+## Configuration
+
+No account, password or address is stored in this repo. Everything is read from the environment
+at run time, and every variable is optional: without them the suite skips the tests that need
+one.
+
+| Variable | What it does | Default |
+|---|---|---|
+| `QC_USERNAME` / `QC_PASSWORD` | The account the suite signs in with | the `ADMIN_*` pair in the GIS repo's `.env` |
+| `QC_API` | `live` lets requests reach the real API and database; anything else mocks reads from the data files | `mock` |
+| `QC_DATA_DIR` | Where those data files are, if the GIS repo is not next to this one | `../! QC - GIS/GIS/public/data` |
+| `QC_REPORT` | `0` skips the results spreadsheet | writes to `reports/` |
+
+Set them in your shell, or in a `.env` beside the GIS repo (git-ignored). The suite blanks the
+password out of everything it prints and writes.
+
 ## Kinds of test
 
 Every test has a kind, taken from its folder, so the report never mixes them up:
@@ -95,3 +119,34 @@ tests/
 ```
 
 A failing test's file says which feature or issue broke.
+
+## What is not in this repo
+
+This repo holds the tests only. It deliberately does not contain, and must not be given:
+
+- **The console itself.** The Next.js app lives in the GIS repo, which is separate and private.
+- **Any data.** The barangay, parcel and satellite files belong to CPDD. The suite reads them
+  from the GIS repo's `public/data` at run time; none are copied here.
+- **Any account.** No username, password, session cookie or `.env` file is tracked. `.env`,
+  `reports/` and `test-results/` are git-ignored, and a run's spreadsheet stays local.
+- **Database dumps or screenshots of real records.** A trace or screenshot from a failing test can
+  show whatever was on screen, so `test-results/` is ignored too.
+
+If you add a test, keep it that way: read a secret from the environment, never write one down.
+
+## Security
+
+The `security/` suite describes weaknesses in the console, so it reads as a to-do list for
+anyone auditing the app. That is the point of a test suite, and it is why the console's own code
+is not public: the tests say *what* is missing (a `Content-Security-Policy`, for one), not how to
+exploit a deployment.
+
+Found something in this repo that should not be public — a key, a real record, a person's name?
+Please do not open an issue for it. Email the maintainer through the GitHub profile on the
+commit history, and it will be removed and rotated.
+
+## Licence
+
+MIT — see [LICENSE](LICENSE). The licence covers this test harness and nothing else: not the
+GreenSpace–LST console, and not any CPDD data.
+
