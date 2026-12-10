@@ -30,9 +30,18 @@ def test_folded_panels_survive_a_reload(console):
     expect(console.right_panel).to_have_attribute("data-collapsed", "false")
 
 
-def test_section_icon_opens_the_panel_at_that_section(console):
+def test_tool_tab_opens_the_panel_at_that_tool(console):
     console.open()
     console.toggle_left()
-    console.page.get_by_role("button", name="Show basemap").click()
+    expect(console.left_panel).to_have_attribute("data-collapsed", "true")
+    console.tool("Reference").click()
     expect(console.left_panel).to_have_attribute("data-collapsed", "false")
-    expect(console.left_panel.get_by_role("heading", name="Basemap")).to_be_in_viewport()
+    expect(console.left_panel).to_have_attribute("data-tool", "reference")
+
+
+def test_folded_analytics_icon_opens_that_section(console):
+    console.open()
+    console.toggle_right()
+    console.right_panel.get_by_role("button", name="Show Statistics").click()
+    expect(console.right_panel).to_have_attribute("data-collapsed", "false")
+    expect(console.page.locator("#rs-statistics")).to_be_in_viewport()

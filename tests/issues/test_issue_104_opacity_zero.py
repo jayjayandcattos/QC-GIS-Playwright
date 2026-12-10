@@ -4,6 +4,8 @@ Done when: any opacity bar goes to 0%, the layer disappears completely, the bar 
 layer stays switched on, and dragging back up restores it without toggling anything.
 """
 
+import re
+
 from playwright.sync_api import expect
 
 from pages.compare import ComparePage
@@ -14,8 +16,8 @@ def test_console_overlay_goes_to_zero_and_back(console):
     expect(console.overlay).to_have_attribute("min", "0")
     console.set_overlay(0)
     expect(console.page.locator("#op-out")).to_have_text("0")
-    console.expect_raster_opacities([0])
-    expect(console.layer("Vegetation index")).to_have_attribute("aria-pressed", "true")
+    console.expect_no_visible_data()
+    expect(console.layer("Vegetation (NDVI)")).to_have_attribute("aria-pressed", "true")
     console.set_overlay(78)
     console.expect_raster_opacities([0.78])
 
@@ -23,9 +25,9 @@ def test_console_overlay_goes_to_zero_and_back(console):
 def test_stacked_layers_both_disappear_at_zero(console):
     console.open()
     console.switch("Stack NDVI and LST").click()
-    expect(console.map.locator(".leaflet-layer:has(canvas.leaflet-tile)")).to_have_count(2)
+    expect(console.map).to_have_attribute("data-layers", re.compile(r"\bdata-under\b.*\bdata-top\b"))
     console.set_overlay(0)
-    console.expect_raster_opacities([0, 0])
+    console.expect_no_visible_data()
 
 
 def test_hover_and_selection_still_work_at_zero(console):

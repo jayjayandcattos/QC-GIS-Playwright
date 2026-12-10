@@ -20,10 +20,15 @@ def test_cannot_zoom_out_past_the_whole_city(console):
 def test_cannot_drag_the_city_away_when_zoomed_out(console):
     console.open()
     console.zoom_out(6)
-    before = console.city_box()
     console.drag_map(400, 300)
     after = console.city_box()
-    assert abs(after["left"] - before["left"]) < 2 and abs(after["top"] - before["top"]) < 2
+    # It springs back: the city may slide inside the strip between the panels, never out of it.
+    left = console.left_panel.bounding_box()
+    right = console.right_panel.bounding_box()
+    view = console.map.bounding_box()
+    assert after["left"] >= left["x"] + left["width"] - SLACK, after
+    assert after["right"] <= right["x"] + SLACK, after
+    assert after["top"] >= view["y"] - SLACK and after["bottom"] <= view["y"] + view["height"] + SLACK, after
 
 
 def test_panning_stops_at_the_city_edge_when_zoomed_in(console):
